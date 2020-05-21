@@ -18,7 +18,7 @@ For now we just need the `<selection>` specification.
 
 <select-list> -> <select-expr-list> | *
 
-<select-expr-list> -> <select-expr> | <select-expr-list> COMMA <select-expr>
+<select-expr-list> -> <select-expr> |  COMMA <select-expr-list>
 
 <select-expr> -> <expr>
 
