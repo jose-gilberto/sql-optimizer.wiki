@@ -33,11 +33,9 @@ For now we just need the `<selection>` specification.
                         GROUP BY <field-spec-list> |
                         ORDER BY <field-spec-list>
 
-<boolean> -> <boolean-term> |
-             <boolean> OR <boolean-term>
+<boolean> -> <boolean-term> | OR <boolean-term>
 
-<boolean-term> -> <boolean-factor> |
-                  <boolean-term> AND <boolean-factor>
+<boolean-term> -> <boolean-factor> | AND <boolean-term>
 
 <boolean-factor> -> <boolean-prim>
 
