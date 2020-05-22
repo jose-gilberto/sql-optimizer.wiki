@@ -30,7 +30,7 @@ For now we just need the `<selection>` specification.
 
 <group-order-clause> -> <empty> | GROUP BY <field-spec-list> | ORDER BY <field-spec-list>
 
-<boolean> -> <boolean-term> | OR <boolean-term>
+<boolean> -> <boolean-term> | <boolean-term> OR <boolean> 
 
 <boolean-term> -> <boolean-factor> | AND <boolean-term>
 
