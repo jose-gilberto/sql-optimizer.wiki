@@ -26,12 +26,9 @@ For now we just need the `<selection>` specification.
 
 <where-clause> -> <empty> | WHERE <boolean> <nested-select>
 
-<nested-select> -> <empty> |
-                   <and-or> <table-name> <comparison> LPAR <selection> RPAR
+<nested-select> -> <empty> | <and-or> <table-name> <comparison> LPAR <selection> RPAR
 
-<group-order-clause> -> <empty> |
-                        GROUP BY <field-spec-list> |
-                        ORDER BY <field-spec-list>
+<group-order-clause> -> <empty> | GROUP BY <field-spec-list> | ORDER BY <field-spec-list>
 
 <boolean> -> <boolean-term> | OR <boolean-term>
 
@@ -45,12 +42,9 @@ For now we just need the `<selection>` specification.
 
 <comparison> -> <comp-op>
 
-<comp-op> -> EQ |
-             <relop> <all-any-opt> |
-             <in-notin>
+<comp-op> -> EQ | <relop> <all-any-opt> | <in-notin>
 
-<all-any-opt> -> <empty> |
-                 <all-any>
+<all-any-opt> -> <empty> | <all-any>
 
 <all-any> -> ALL | ANY
 
