@@ -58,6 +58,26 @@ For now we just need the `<selection>` specification.
 
 <literal-tuple> -> <entry> | LWEDGE <entry-list> RWEDGE
 
+<entry-list> -> <entry> | <entry> COMMA <entry-list>
+
+<entry> -> <constant>
+
+<expr> -> <arith-term> | <arith-term> ADD-OP <expr>
+
+<arith-term> -> <arith-factor> | <arith-factor> MULT-OP <arith-term>
+
+<arith-factor> -> <opt-add> <primary>
+
+<opt-add> -> <empty> | ADD-OP
+
+<primary> -> <field-spec> | <set-fn> LPAR <expr> RPAR
+                          | LPAR <expr> RPAR
+                          | <constant>
+
+<constant> -> QUOTE <constant-value> QUOTE | NUMBER
+
+<constant-value> -> IDENTIFIER | VALUE
+
 <and-or> -> AND | OR
 
 <field-spec-list> -> <field-spec>
