@@ -10,7 +10,7 @@ Now we have to specify the `dme-statement` that will include the `SELECT` statem
 ```
 For now we just need the `<selection>` specification.
 ```
-<selection> -> <select-clause> FROM <from-list> <where-clause> <group-order-clause>
+<selection> -> <select-clause> FROM <from-list> <where-clause>
 
 <select-clause> -> SELECT <distinct-clause> <select-list>
 
@@ -18,13 +18,17 @@ For now we just need the `<selection>` specification.
 
 <select-list> -> <select-expr-list> | *
 
-<select-expr-list> -> <select-expr> |  COMMA <select-expr-list>
+<select-expr-list> -> <select-expr> <select-comma-expr>
 
-<select-expr> -> <expr>
+<select-comma-expr> -> , <select-expr> <select-comma-expr> | <empty>
 
-<from-list> -> <table-name> | <from-list> COMMA <table-name>
+<select-expr> -> <field-spec>
 
-<where-clause> -> <empty> | WHERE <boolean> <nested-select>
+<from-list> -> <table-name> <from-list-expr>
+
+<from-list-expr> -> <empty> | , <table-name> <from-list-expr>
+
+<where-clause> -> <empty> | WHERE <boolean>
 
 <nested-select> -> <empty> | <and-or> <table-name> <comparison> LPAR <selection> RPAR
 
@@ -70,8 +74,7 @@ For now we just need the `<selection>` specification.
 
 <opt-add> -> <empty> | ADD-OP
 
-<primary> -> <field-spec> | <set-fn> LPAR <expr> RPAR
-                          | LPAR <expr> RPAR
+<primary> -> <field-spec> | LPAR <expr> RPAR
                           | <constant>
 
 <constant> -> QUOTE <constant-value> QUOTE | NUMBER
