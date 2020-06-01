@@ -34,11 +34,13 @@ For now we just need the `<selection>` specification.
 
 <group-order-clause> -> <empty> | GROUP BY <field-spec-list> | ORDER BY <field-spec-list>
 
-<boolean> -> <boolean-term> | <boolean-term> OR <boolean> 
+<boolean> -> <boolean-n> <boolean-o>
 
-<boolean-term> -> <boolean-factor> | AND <boolean-term>
+<boolean-o> -> OR <boolean-n> <boolean-o> | <empty>
 
-<boolean-factor> -> <boolean-prim>
+<boolean-n> -> <boolean-prim> <boolean-n'>
+
+<boolean-n'> -> AND <boolean-prim> <boolean-n'> | <empty>
 
 <boolean-prim> -> <predicate>
 
