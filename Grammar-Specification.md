@@ -44,50 +44,15 @@ For now we just need the `<selection>` specification.
 
 <boolean-prim> -> <predicate>
 
-<predicate> -> <expr> <comparison> <table-spec>
+<predicate> -> <expr> <relop> <expr>
 
-<comparison> -> <comp-op>
+<relop> -> NE | GT | LT | LWEDGE | RWEDGE | EQ
 
-<comp-op> -> EQ | <relop> <all-any-opt> | <in-notin>
+<expr> -> <constant> | <field-spec>
 
-<all-any-opt> -> <empty> | <all-any>
+<constant> -> TEXT | NUMBER | DATE
 
-<all-any> -> ALL | ANY
-
-<in-notin> -> IN | NOT IN
-
-<relop> -> NE | GT | LT | LWEDGE | RWEDGE
-
-<table-spec> -> <literal> | <expr>
-
-<literal> -> <literal-tuple> | LPAR <entry-list> RPAR
-
-<literal-tuple> -> <entry> | LWEDGE <entry-list> RWEDGE
-
-<entry-list> -> <entry> | <entry> COMMA <entry-list>
-
-<entry> -> <constant>
-
-<expr> -> <arith-term> | <arith-term> ADD-OP <expr>
-
-<arith-term> -> <arith-factor> | <arith-factor> MULT-OP <arith-term>
-
-<arith-factor> -> <opt-add> <primary>
-
-<opt-add> -> <empty> | ADD-OP
-
-<primary> -> <field-spec> | LPAR <expr> RPAR
-                          | <constant>
-
-<constant> -> QUOTE <constant-value> QUOTE | NUMBER
-
-<constant-value> -> IDENTIFIER | VALUE
-
-<and-or> -> AND | OR
-
-<field-spec-list> -> <field-spec>
-
-<field-spec> -> <field-name> | <table-name> . <field-name>
+<field-spec> -> <table-name> . <field-name>
 
 <field-name> -> IDENTIFIER
 
